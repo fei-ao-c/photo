@@ -1,0 +1,2323 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>摄影教程 - Photo Optimizer Pro</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #f8fafc;
+            --bg-secondary: #ffffff;
+            --bg-tertiary: #f1f5f9;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --text-muted: #94a3b8;
+            --accent: #6366f1;
+            --accent-hover: #4f46e5;
+            --accent-light: #e0e7ff;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --border: #e2e8f0;
+            --shadow: 0 1px 3px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+            --radius: 12px;
+            --radius-sm: 8px;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        .tutorial-header {
+            background: linear-gradient(135deg, var(--accent), #8b5cf6);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .tutorial-header h1 {
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .tutorial-header p {
+            font-size: 18px;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Navigation Tabs */
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            padding: 20px;
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            flex-wrap: wrap;
+        }
+
+        .nav-tab {
+            padding: 12px 24px;
+            background: var(--bg-tertiary);
+            border: 2px solid transparent;
+            border-radius: var(--radius-sm);
+            color: var(--text-secondary);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-tab:hover {
+            background: var(--accent-light);
+            color: var(--accent);
+        }
+
+        .nav-tab.active {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        .nav-tab .icon {
+            font-size: 18px;
+        }
+
+        /* Main Content */
+        .tutorial-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        /* Section Title */
+        .section-title {
+            font-size: 28px;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        .section-subtitle {
+            font-size: 16px;
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+        }
+
+        /* Card Grid */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 24px;
+        }
+
+        /* Tutorial Card */
+        .tutorial-card {
+            background: var(--bg-secondary);
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            overflow: hidden;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .tutorial-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--accent);
+        }
+
+        .card-image {
+            height: 200px;
+            background: linear-gradient(135deg, var(--accent-light), #ddd6fe);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 64px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(99, 102, 241, 0.1), rgba(139, 92, 246, 0.1));
+        }
+
+        .card-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: var(--accent);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        .card-desc {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+        }
+
+        .card-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            background: var(--bg-tertiary);
+            color: var(--text-secondary);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+
+        /* Detail Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--bg-secondary);
+            border-radius: var(--radius);
+            max-width: 800px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, var(--accent), #8b5cf6);
+            color: white;
+            padding: 32px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 36px;
+            height: 36px;
+            background: rgba(255,255,255,0.2);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+
+        .modal-close:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .modal-title {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .modal-subtitle {
+            opacity: 0.9;
+            font-size: 14px;
+        }
+
+        .modal-body {
+            padding: 32px;
+        }
+
+        /* Content Sections */
+        .content-section {
+            margin-bottom: 32px;
+        }
+
+        .content-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .content-section h3 {
+            font-size: 18px;
+            color: var(--accent);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .content-section p {
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+        }
+
+        .content-section ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .content-section li {
+            padding: 12px 16px;
+            background: var(--bg-tertiary);
+            border-radius: var(--radius-sm);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .content-section li .bullet {
+            width: 24px;
+            height: 24px;
+            background: var(--accent);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        /* Tips Box */
+        .tips-box {
+            background: linear-gradient(135deg, var(--accent-light), #ddd6fe);
+            border-radius: var(--radius-sm);
+            padding: 20px;
+            margin-top: 16px;
+        }
+
+        .tips-box h4 {
+            color: var(--accent);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tips-box ul {
+            margin: 0;
+        }
+
+        .tips-box li {
+            background: rgba(255,255,255,0.5);
+        }
+
+        /* Example Grid */
+        .example-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .example-item {
+            background: var(--bg-tertiary);
+            border-radius: var(--radius-sm);
+            padding: 16px;
+            text-align: center;
+        }
+
+        .example-item .icon {
+            font-size: 48px;
+            margin-bottom: 8px;
+        }
+
+        .example-item .label {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .example-item .desc {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* Quick Reference */
+        .quick-ref {
+            background: var(--bg-tertiary);
+            border-radius: var(--radius);
+            padding: 24px;
+            margin-top: 32px;
+        }
+
+        .quick-ref h3 {
+            color: var(--text-primary);
+            margin-bottom: 16px;
+        }
+
+        .ref-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 12px;
+        }
+
+        .ref-item {
+            background: var(--bg-secondary);
+            padding: 12px 16px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .ref-item .icon {
+            font-size: 20px;
+        }
+
+        .ref-item .text {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        /* Interactive Demo */
+        .demo-container {
+            background: var(--bg-tertiary);
+            border-radius: var(--radius);
+            padding: 24px;
+            margin-top: 16px;
+        }
+
+        .demo-controls {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+
+        .demo-btn {
+            padding: 10px 20px;
+            background: var(--bg-secondary);
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            color: var(--text-primary);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .demo-btn:hover {
+            border-color: var(--accent);
+            background: var(--accent-light);
+        }
+
+        .demo-btn.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: white;
+        }
+
+        .demo-visual {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-sm);
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .demo-scene {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .demo-subject {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, var(--accent), #8b5cf6);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            transition: all 0.5s ease;
+            position: relative;
+            z-index: 2;
+        }
+
+        .demo-shadow {
+            position: absolute;
+            bottom: 60px;
+            width: 100px;
+            height: 20px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 50%;
+            filter: blur(10px);
+            transition: all 0.5s ease;
+        }
+
+        .demo-light {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background: #fbbf24;
+            border-radius: 50%;
+            transition: all 0.5s ease;
+            box-shadow: 0 0 40px rgba(251, 191, 36, 0.5);
+        }
+
+        .demo-light.top-left { top: 20px; left: 20px; }
+        .demo-light.top-right { top: 20px; right: 20px; }
+        .demo-light.front { top: 50%; left: 50%; transform: translate(-50%, -150%); }
+        .demo-light.side { top: 50%; right: 20px; transform: translateY(-50%); }
+        .demo-light.back { bottom: 20px; left: 50%; transform: translateX(-50%); }
+
+        .demo-info {
+            position: absolute;
+            bottom: 16px;
+            left: 16px;
+            right: 16px;
+            background: rgba(255,255,255,0.95);
+            padding: 12px 16px;
+            border-radius: var(--radius-sm);
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .tutorial-header h1 {
+                font-size: 28px;
+            }
+
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .example-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-tabs {
+                padding: 12px;
+            }
+
+            .nav-tab {
+                padding: 10px 16px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="tutorial-header">
+        <h1>📸 摄影技巧教程</h1>
+        <p>从基础到进阶，掌握专业摄影的核心技巧，提升你的拍摄水平</p>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav-tabs">
+        <button class="nav-tab active" data-section="angle">
+            <span class="icon">📐</span>拍摄角度
+        </button>
+        <button class="nav-tab" data-section="light">
+            <span class="icon">💡</span>光影布局
+        </button>
+        <button class="nav-tab" data-section="depth">
+            <span class="icon">🎯</span>景深控制
+        </button>
+        <button class="nav-tab" data-section="composition">
+            <span class="icon">🖼️</span>构图法则
+        </button>
+        <button class="nav-tab" data-section="color">
+            <span class="icon">🎨</span>色彩运用
+        </button>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="tutorial-content">
+        <!-- 拍摄角度 Section -->
+        <section class="section active" id="section-angle">
+            <h2 class="section-title">📐 拍摄角度</h2>
+            <p class="section-subtitle">掌握不同拍摄角度，创造独特的视觉效果和情感表达</p>
+
+            <div class="card-grid">
+                <!-- 平视角度 -->
+                <div class="tutorial-card" data-tutorial="eye-level">
+                    <div class="card-image">👁️</div>
+                    <div class="card-body">
+                        <h3 class="card-title">平视角度 (Eye Level)</h3>
+                        <p class="card-desc">最自然的拍摄角度，与被摄主体处于同一水平线，呈现真实、亲切的视觉效果。</p>
+                        <div class="card-tags">
+                            <span class="tag">人像</span>
+                            <span class="tag">纪实</span>
+                            <span class="tag">基础</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 俯拍角度 -->
+                <div class="tutorial-card" data-tutorial="high-angle">
+                    <div class="card-image">⬇️</div>
+                    <div class="card-body">
+                        <h3 class="card-title">俯拍角度 (High Angle)</h3>
+                        <p class="card-desc">从高处向下拍摄，使主体显得渺小、脆弱，常用于展现场景全貌或创造压迫感。</p>
+                        <div class="card-tags">
+                            <span class="tag">风景</span>
+                            <span class="tag">美食</span>
+                            <span class="tag">航拍</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 仰拍角度 -->
+                <div class="tutorial-card" data-tutorial="low-angle">
+                    <div class="card-image">⬆️</div>
+                    <div class="card-body">
+                        <h3 class="card-title">仰拍角度 (Low Angle)</h3>
+                        <p class="card-desc">从低处向上拍摄，使主体显得高大、威严，增强力量感和戏剧性。</p>
+                        <div class="card-tags">
+                            <span class="tag">建筑</span>
+                            <span class="tag">人像</span>
+                            <span class="tag">创意</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 鸟瞰角度 -->
+                <div class="tutorial-card" data-tutorial="bird-eye">
+                    <div class="card-image">🦅</div>
+                    <div class="card-body">
+                        <h3 class="card-title">鸟瞰角度 (Bird's Eye)</h3>
+                        <p class="card-desc">垂直向下拍摄，呈现独特的上帝视角，适合拍摄城市、风景和抽象图案。</p>
+                        <div class="card-tags">
+                            <span class="tag">航拍</span>
+                            <span class="tag">城市</span>
+                            <span class="tag">抽象</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 荷兰角 -->
+                <div class="tutorial-card" data-tutorial="dutch-angle">
+                    <div class="card-image">↗️</div>
+                    <div class="card-body">
+                        <h3 class="card-title">荷兰角 (Dutch Angle)</h3>
+                        <p class="card-desc">相机倾斜拍摄，创造不安、紧张或动感的视觉效果，常用于电影和创意摄影。</p>
+                        <div class="card-tags">
+                            <span class="tag">创意</span>
+                            <span class="tag">电影感</span>
+                            <span class="tag">动态</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 侧面角度 -->
+                <div class="tutorial-card" data-tutorial="side-angle">
+                    <div class="card-image">👤</div>
+                    <div class="card-body">
+                        <h3 class="card-title">侧面角度 (Side View)</h3>
+                        <p class="card-desc">从侧面拍摄，强调轮廓和线条，适合展现人物侧颜、产品细节和运动姿态。</p>
+                        <div class="card-tags">
+                            <span class="tag">人像</span>
+                            <span class="tag">产品</span>
+                            <span class="tag">运动</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 快速参考 -->
+            <div class="quick-ref">
+                <h3>⚡ 快速参考指南</h3>
+                <div class="ref-grid">
+                    <div class="ref-item">
+                        <span class="icon">👁️</span>
+                        <span class="text">平视 = 自然亲切</span>
+                    </div>
+                    <div class="ref-item">
+                        <span class="icon">⬇️</span>
+                        <span class="text">俯拍 = 渺小脆弱</span>
+                    </div>
+                    <div class="ref-item">
+                        <span class="icon">⬆️</span>
+                        <span class="text">仰拍 = 高大威严</span>
+                    </div>
+                    <div class="ref-item">
+                        <span class="icon">🦅</span>
+                        <span class="text">鸟瞰 = 全局视角</span>
+                    </div>
+                    <div class="ref-item">
+                        <span class="icon">↗️</span>
+                        <span class="text">倾斜 = 动感紧张</span>
+                    </div>
+                    <div class="ref-item">
+                        <span class="icon">👤</span>
+                        <span class="text">侧面 = 轮廓线条</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 光影布局 Section -->
+        <section class="section" id="section-light">
+            <h2 class="section-title">💡 光影布局</h2>
+            <p class="section-subtitle">光线是摄影的灵魂，掌握布光技巧创造完美画面</p>
+
+            <div class="card-grid">
+                <!-- 顺光 -->
+                <div class="tutorial-card" data-tutorial="front-light">
+                    <div class="card-image">☀️</div>
+                    <div class="card-body">
+                        <h3 class="card-title">顺光 (Front Lighting)</h3>
+                        <p class="card-desc">光线从相机方向照射主体，照明均匀，色彩还原好，但缺乏立体感。</p>
+                        <div class="card-tags">
+                            <span class="tag">入门</span>
+                            <span class="tag">人像</span>
+                            <span class="tag">产品</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 侧光 -->
+                <div class="tutorial-card" data-tutorial="side-light">
+                    <div class="card-image">🌓</div>
+                    <div class="card-body">
+                        <h3 class="card-title">侧光 (Side Lighting)</h3>
+                        <p class="card-desc">光线从侧面照射，产生强烈的明暗对比，突出质感和立体感。</p>
+                        <div class="card-tags">
+                            <span class="tag">质感</span>
+                            <span class="tag">立体</span>
+                            <span class="tag">艺术</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 逆光 -->
+                <div class="tutorial-card" data-tutorial="back-light">
+                    <div class="card-image">🌅</div>
+                    <div class="card-body">
+                        <h3 class="card-title">逆光 (Back Lighting)</h3>
+                        <p class="card-desc">光线从主体背后照射，创造轮廓光和剪影效果，营造梦幻氛围。</p>
+                        <div class="card-tags">
+                            <span class="tag">剪影</span>
+                            <span class="tag">氛围</span>
+                            <span class="tag">创意</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 伦勃朗光 -->
+                <div class="tutorial-card" data-tutorial="rembrandt">
+                    <div class="card-image">🎨</div>
+                    <div class="card-body">
+                        <h3 class="card-title">伦勃朗光 (Rembrandt Lighting)</h3>
+                        <p class="card-desc">经典人像布光，在阴影侧脸颊形成三角形光斑，戏剧性强。</p>
+                        <div class="card-tags">
+                            <span class="tag">人像</span>
+                            <span class="tag">经典</span>
+                            <span class="tag">戏剧</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 蝴蝶光 -->
+                <div class="tutorial-card" data-tutorial="butterfly">
+                    <div class="card-image">🦋</div>
+                    <div class="card-body">
+                        <h3 class="card-title">蝴蝶光 (Butterfly Lighting)</h3>
+                        <p class="card-desc">光源位于主体正上方，鼻下形成蝴蝶形阴影，适合美妆和时尚摄影。</p>
+                        <div class="card-tags">
+                            <span class="tag">美妆</span>
+                            <span class="tag">时尚</span>
+                            <span class="tag">女性</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 分割光 -->
+                <div class="tutorial-card" data-tutorial="split">
+                    <div class="card-image">⚫⚪</div>
+                    <div class="card-body">
+                        <h3 class="card-title">分割光 (Split Lighting)</h3>
+                        <p class="card-desc">光线从90度侧面照射，将脸部分成明暗两半，戏剧效果强烈。</p>
+                        <div class="card-tags">
+                            <span class="tag">戏剧</span>
+                            <span class="tag">神秘</span>
+                            <span class="tag">个性</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 互动演示 -->
+            <div class="demo-container">
+                <h3>🎮 光位互动演示</h3>
+                <p style="color: var(--text-secondary); margin-bottom: 16px;">点击不同光位，观察光影效果变化</p>
+                <div class="demo-controls">
+                    <button class="demo-btn active" data-light="front">顺光</button>
+                    <button class="demo-btn" data-light="side">侧光</button>
+                    <button class="demo-btn" data-light="back">逆光</button>
+                    <button class="demo-btn" data-light="top">顶光</button>
+                    <button class="demo-btn" data-light="rembrandt">伦勃朗</button>
+                </div>
+                <div class="demo-visual">
+                    <div class="demo-scene">
+                        <div class="demo-light" id="demo-light"></div>
+                        <div class="demo-subject" id="demo-subject">👤</div>
+                        <div class="demo-shadow" id="demo-shadow"></div>
+                    </div>
+                    <div class="demo-info" id="demo-info">
+                        <strong>顺光：</strong>光线从正面照射，阴影最小，画面明亮清晰。
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 景深控制 Section -->
+        <section class="section" id="section-depth">
+            <h2 class="section-title">🎯 景深控制</h2>
+            <p class="section-subtitle">理解并控制景深，创造理想的虚实效果</p>
+
+            <div class="card-grid">
+                <!-- 浅景深 -->
+                <div class="tutorial-card" data-tutorial="shallow-dof">
+                    <div class="card-image">🔍</div>
+                    <div class="card-body">
+                        <h3 class="card-title">浅景深 (Shallow DOF)</h3>
+                        <p class="card-desc">主体清晰，背景虚化，突出主体，适合人像、特写和产品摄影。</p>
+                        <div class="card-tags">
+                            <span class="tag">人像</span>
+                            <span class="tag">特写</span>
+                            <span class="tag">大光圈</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 深景深 -->
+                <div class="tutorial-card" data-tutorial="deep-dof">
+                    <div class="card-image">🏔️</div>
+                    <div class="card-body">
+                        <h3 class="card-title">深景深 (Deep DOF)</h3>
+                        <p class="card-desc">前后景都清晰，适合风景、建筑和需要展现环境细节的场景。</p>
+                        <div class="card-tags">
+                            <span class="tag">风景</span>
+                            <span class="tag">建筑</span>
+                            <span class="tag">小光圈</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 光圈影响 -->
+                <div class="tutorial-card" data-tutorial="aperture">
+                    <div class="card-image">⭕</div>
+                    <div class="card-body">
+                        <h3 class="card-title">光圈与景深</h3>
+                        <p class="card-desc">光圈越大(f/1.8)，景深越浅；光圈越小(f/16)，景深越深。</p>
+                        <div class="card-tags">
+                            <span class="tag">核心</span>
+                            <span class="tag">光圈</span>
+                            <span class="tag">控制</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 焦距影响 -->
+                <div class="tutorial-card" data-tutorial="focal-length">
+                    <div class="card-image">📏</div>
+                    <div class="card-body">
+                        <h3 class="card-title">焦距与景深</h3>
+                        <p class="card-desc">焦距越长，景深越浅；焦距越短，景深越深。长焦适合虚化背景。</p>
+                        <div class="card-tags">
+                            <span class="tag">焦距</span>
+                            <span class="tag">镜头</span>
+                            <span class="tag">控制</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 对焦距离 -->
+                <div class="tutorial-card" data-tutorial="focus-distance">
+                    <div class="card-image">🎯</div>
+                    <div class="card-body">
+                        <h3 class="card-title">对焦距离与景深</h3>
+                        <p class="card-desc">对焦距离越近，景深越浅；对焦距离越远，景深越深。</p>
+                        <div class="card-tags">
+                            <span class="tag">距离</span>
+                            <span class="tag">微距</span>
+                            <span class="tag">控制</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 超焦距 -->
+                <div class="tutorial-card" data-tutorial="hyperfocal">
+                    <div class="card-image">∞</div>
+                    <div class="card-body">
+                        <h3 class="card-title">超焦距 (Hyperfocal)</h3>
+                        <p class="card-desc">对焦在超焦距位置，可获得从近处到无穷远的最大景深范围。</p>
+                        <div class="card-tags">
+                            <span class="tag">进阶</span>
+                            <span class="tag">风景</span>
+                            <span class="tag">技巧</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 景深参考表 -->
+            <div class="quick-ref">
+                <h3>📊 景深控制速查表</h3>
+                <div class="ref-grid">
+                    <div class="ref-item">
+                        <span class="icon">f/1.8</span>
+                        <span class="text">大光圈 = 浅景深</span>
+                    </div>
+                    <div class="ref-item">
+                        <span class="icon">f/16</span>
+                        <span class="text">小光圈 = 深景深</span>
+                    </div>
+                    <div class="ref-item">
+                        <span class="icon">200mm</span>
+                        <span class="text">长焦距 = 浅景深</span>
+                    </div>
+                    <div class="ref-item">
+                        <span class="icon">24mm</span>
+                        <span class="text">广角 = 深景深</span>
+                    </div>
+                    <div class="ref-item">
+                        <span class="icon">近</span>
+                        <span class="text">近距离 = 浅景深</span>
+                    </div>
+                    <div class="ref-item">
+                        <span class="icon">远</span>
+                        <span class="text">远距离 = 深景深</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 构图法则 Section -->
+        <section class="section" id="section-composition">
+            <h2 class="section-title">🖼️ 构图法则</h2>
+            <p class="section-subtitle">掌握经典构图技巧，让画面更具美感和张力</p>
+
+            <div class="card-grid">
+                <!-- 三分法 -->
+                <div class="tutorial-card" data-tutorial="rule-of-thirds">
+                    <div class="card-image" style="background: linear-gradient(135deg, #fecaca, #fca5a5);">
+                        <span style="font-size: 80px;">井</span>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">三分法 (Rule of Thirds)</h3>
+                        <p class="card-desc">将画面分成九宫格，主体放在交叉点或线上，是最基础实用的构图法则。</p>
+                        <div class="card-tags">
+                            <span class="tag">基础</span>
+                            <span class="tag">通用</span>
+                            <span class="tag">必学</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 黄金分割 -->
+                <div class="tutorial-card" data-tutorial="golden-ratio">
+                    <div class="card-image" style="background: linear-gradient(135deg, #fde68a, #fcd34d);">
+                        <span style="font-size: 80px;">φ</span>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">黄金分割 (Golden Ratio)</h3>
+                        <p class="card-desc">1:1.618的神圣比例，创造和谐美感，比三分法更精确的构图方式。</p>
+                        <div class="card-tags">
+                            <span class="tag">经典</span>
+                            <span class="tag">美学</span>
+                            <span class="tag">进阶</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 引导线 -->
+                <div class="tutorial-card" data-tutorial="leading-lines">
+                    <div class="card-image" style="background: linear-gradient(135deg, #a5f3fc, #67e8f9);">
+                        <span style="font-size: 80px;">↘</span>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">引导线 (Leading Lines)</h3>
+                        <p class="card-desc">利用线条引导视线指向主体，增强画面纵深感和视觉流动。</p>
+                        <div class="card-tags">
+                            <span class="tag">纵深</span>
+                            <span class="tag">引导</span>
+                            <span class="tag">风景</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 对称构图 -->
+                <div class="tutorial-card" data-tutorial="symmetry">
+                    <div class="card-image" style="background: linear-gradient(135deg, #c4b5fd, #a78bfa);">
+                        <span style="font-size: 80px;">⫴</span>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">对称构图 (Symmetry)</h3>
+                        <p class="card-desc">画面左右或上下对称，创造平衡、庄重、正式的视觉效果。</p>
+                        <div class="card-tags">
+                            <span class="tag">平衡</span>
+                            <span class="tag">建筑</span>
+                            <span class="tag">倒影</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 框架构图 -->
+                <div class="tutorial-card" data-tutorial="framing">
+                    <div class="card-image" style="background: linear-gradient(135deg, #bbf7d0, #86efac);">
+                        <span style="font-size: 80px;">🖼</span>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">框架构图 (Framing)</h3>
+                        <p class="card-desc">利用前景元素形成框架，突出主体，增加画面层次和深度。</p>
+                        <div class="card-tags">
+                            <span class="tag">层次</span>
+                            <span class="tag">前景</span>
+                            <span class="tag">创意</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 留白 -->
+                <div class="tutorial-card" data-tutorial="negative-space">
+                    <div class="card-image" style="background: linear-gradient(135deg, #e5e7eb, #d1d5db);">
+                        <span style="font-size: 80px;">⬜</span>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">留白 (Negative Space)</h3>
+                        <p class="card-desc">大面积空白区域，突出主体，营造简约、意境和想象空间。</p>
+                        <div class="card-tags">
+                            <span class="tag">简约</span>
+                            <span class="tag">意境</span>
+                            <span class="tag">艺术</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 色彩运用 Section -->
+        <section class="section" id="section-color">
+            <h2 class="section-title">🎨 色彩运用</h2>
+            <p class="section-subtitle">理解色彩理论，运用色彩创造情感和氛围</p>
+
+            <div class="card-grid">
+                <!-- 互补色 -->
+                <div class="tutorial-card" data-tutorial="complementary">
+                    <div class="card-image" style="background: linear-gradient(135deg, #ef4444 50%, #22c55e 50%);">
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">互补色 (Complementary)</h3>
+                        <p class="card-desc">色轮上相对的颜色组合，对比强烈，视觉冲击力大，充满活力。</p>
+                        <div class="card-tags">
+                            <span class="tag">对比</span>
+                            <span class="tag">活力</span>
+                            <span class="tag">冲击</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 邻近色 -->
+                <div class="tutorial-card" data-tutorial="analogous">
+                    <div class="card-image" style="background: linear-gradient(135deg, #f97316, #eab308, #22c55e);">
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">邻近色 (Analogous)</h3>
+                        <p class="card-desc">色轮上相邻的颜色，和谐统一，营造舒适、自然的视觉效果。</p>
+                        <div class="card-tags">
+                            <span class="tag">和谐</span>
+                            <span class="tag">自然</span>
+                            <span class="tag">舒适</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 三色组合 -->
+                <div class="tutorial-card" data-tutorial="triadic">
+                    <div class="card-image" style="background: conic-gradient(#ef4444 0deg 120deg, #3b82f6 120deg 240deg, #eab308 240deg 360deg);">
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">三色组合 (Triadic)</h3>
+                        <p class="card-desc">色轮上等距的三种颜色，平衡而丰富，适合需要多样性的场景。</p>
+                        <div class="card-tags">
+                            <span class="tag">平衡</span>
+                            <span class="tag">丰富</span>
+                            <span class="tag">活力</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 冷暖对比 -->
+                <div class="tutorial-card" data-tutorial="warm-cool">
+                    <div class="card-image" style="background: linear-gradient(135deg, #f97316 50%, #3b82f6 50%);">
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">冷暖对比 (Warm vs Cool)</h3>
+                        <p class="card-desc">暖色调(红橙黄)与冷色调(蓝绿紫)对比，创造情感张力和氛围。</p>
+                        <div class="card-tags">
+                            <span class="tag">情感</span>
+                            <span class="tag">氛围</span>
+                            <span class="tag">张力</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 单色调 -->
+                <div class="tutorial-card" data-tutorial="monochromatic">
+                    <div class="card-image" style="background: linear-gradient(135deg, #1e40af, #3b82f6, #93c5fd);">
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">单色调 (Monochromatic)</h3>
+                        <p class="card-desc">同一颜色的不同明度和饱和度变化，简洁统一，富有层次。</p>
+                        <div class="card-tags">
+                            <span class="tag">简洁</span>
+                            <span class="tag">统一</span>
+                            <span class="tag">层次</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 色彩情感 -->
+                <div class="tutorial-card" data-tutorial="color-emotion">
+                    <div class="card-image">❤️🧡💛💚💙💜</div>
+                    <div class="card-body">
+                        <h3 class="card-title">色彩情感 (Color Psychology)</h3>
+                        <p class="card-desc">不同颜色传递不同情感：红色热情、蓝色冷静、黄色活力、绿色自然。</p>
+                        <div class="card-tags">
+                            <span class="tag">情感</span>
+                            <span class="tag">心理</span>
+                            <span class="tag">表达</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Detail Modal -->
+    <div class="modal-overlay" id="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button class="modal-close" onclick="closeModal()">×</button>
+                <h2 class="modal-title" id="modal-title">教程标题</h2>
+                <p class="modal-subtitle" id="modal-subtitle">教程副标题</p>
+            </div>
+            <div class="modal-body" id="modal-body">
+                <!-- 动态内容 -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 教程数据
+        const tutorialData = {
+            // 拍摄角度
+            'eye-level': {
+                title: '平视角度 (Eye Level)',
+                subtitle: '最自然真实的拍摄视角',
+                content: `
+                    <div class="content-section">
+                        <h3>📖 什么是平视角度</h3>
+                        <p>平视角度是指相机与被摄主体处于同一水平线上进行拍摄。这是最接近人眼日常观察事物的角度，因此给人的感觉最为自然、亲切。</p>
+                    </div>
+                    <div class="content-section">
+                        <h3>✅ 适用场景</h3>
+                        <ul>
+                            <li><span class="bullet">1</span><div><strong>人像摄影</strong> - 展现人物真实面貌，建立亲切感</div></li>
+                            <li><span class="bullet">2</span><div><strong>纪实摄影</strong> - 客观记录，还原真实场景</div></li>
+                            <li><span class="bullet">3</span><div><strong>儿童摄影</strong> - 蹲下与孩子平视，捕捉纯真眼神</div></li>
+                            <li><span class="bullet">4</span><div><strong>宠物摄影</strong> - 从宠物视角拍摄，更有代入感</div></li>
+                        </ul>
+                    </div>
+                    <div class="content-section">
+                        <h3>🎯 拍摄技巧</h3>
+                        <ul>
+                            <li><span class="bullet">1</span><div>保持相机与主体眼睛同一高度</div></li>
+                            <li><span class="bullet">2</span><div>注意背景简洁，避免干扰</div></li>
+                            <li><span class="bullet">3</span><div>可稍微调整角度增加变化</div></li>
+                            <li><span class="bullet">4</span><div>配合大光圈虚化背景突出主体</div></li>
+                        </ul>
+                    </div>
+                    <div class="tips-box">
+                        <h4>💡 专业提示</h4>
+                        <ul>
+                            <li><span class="bullet">✓</span><div>拍摄儿童或宠物时，要蹲下或趴下，与他们保持平视</div></li>
+                            <li><span class="bullet">✓</span><div>平视角度虽然自然，但过多使用会显得单调，需与其他角度配合</div></li>
+                        </ul>
+                    </div>
+                `
+            },
+            'high-angle': {
+                title: '俯拍角度 (High Angle)',
+                subtitle: '从高处向下俯视拍摄',
+                content: `
+                    <div class="content-section">
+                        <h3>📖 什么是俯拍角度</h3>
+                        <p>俯拍是指相机位置高于被摄主体，从上向下拍摄。这种角度会让主体显得渺小，同时能展现场景的全貌。</p>
+                    </div>
+                    <div class="content-section">
+                        <h3>✅ 适用场景</h3>
+                        <ul>
+                            <li><span class="bullet">1</span><div><strong>美食摄影</strong> - 展示食物全貌和摆盘</div></li>
+                            <li><span class="bullet">2</span><div><strong>风景摄影</strong> - 站在高处俯瞰城市或自然风光</div></li>
+                            <li><span class="bullet">3</span><div><strong>产品摄影</strong> - 展示产品顶部细节</div></li>
+                            <li><span class="bullet">4</span><div><strong>人像摄影</strong> - 使人物显得娇小可爱</div></li>
+                        </ul>
+                    </div>
+                    <div class="content-section">
+                        <h3>🎯 拍摄技巧</h3>
+                        <ul>
+                            <li><span class="bullet">1</span><div>使用梯子或高台获得更高视角</div></li>
+                            <li><span class="bullet">2</span><div>注意避免自己的影子出现在画面中</div></li>
+                            <li><span class="bullet">3</span><div>广角镜头可增强俯拍的视觉冲击</div></li>
+                            <li><span class="bullet">4</span><div>45度俯拍是美食摄影的经典角度</div></li>
+                        </ul>
+                    </div>
+                    <div class="tips-box">
+                        <h4>💡 专业提示</h4>
+                        <ul>
+                            <li><span class="bullet">✓</span><div>俯拍人像时注意不要过度，否则会产生压迫感</div></li>
+                            <li><span class="bullet">✓</span><div>美食摄影常用45度俯拍，既展示食物又保留侧面细节</div></li>
+                        </ul>
+                    </div>
+                `
+            },
+            'low-angle': {
+                title: '仰拍角度 (Low Angle)',
+                subtitle: '从低处向上仰视拍摄',
+                content: `
+                    <div class="content-section">
+                        <h3>📖 什么是仰拍角度</h3>
+                        <p>仰拍是指相机位置低于被摄主体，从下向上拍摄。这种角度会让主体显得高大、威严，具有很强的视觉冲击力。</p>
+                    </div>
+                    <div class="content-section">
+                        <h3>✅ 适用场景</h3>
+                        <ul>
+                            <li><span class="bullet">1</span><div><strong>建筑摄影</strong> - 展现建筑的高大宏伟</div></li>
+                            <li><span class="bullet">2</span><div><strong>人像摄影</strong> - 使人物显得修长、有气势</div></li>
+                            <li><span class="bullet">3</span><div><strong>运动摄影</strong> - 展现运动员的力量感</div></li>
+                            <li><span class="bullet">4</span><div><strong>树木摄影</strong> - 展现树木的挺拔和天空</div></li>
+                        </ul>
+                    </div>
+                    <div class="content-section">
+                        <h3>🎯 拍摄技巧</h3>
+                        <ul>
+                            <li><span class="bullet">1</span><div>蹲下或趴下，尽量降低机位</div></li>
+                            <li><span class="bullet">2</span><div>使用广角镜头增强透视效果</div></li>
+                            <li><span class="bullet">3</span><div>注意天空曝光，可能需要渐变滤镜</div></li>
+                            <li><span class="bullet">4</span><div>人像仰拍时注意避免双下巴</div></li>
+                        </ul>
+                    </div>
+                    <div class="tips-box">
+                        <h4>💡 专业提示</h4>
+                        <ul>
+                            <li><span class="bullet">✓</span><div>仰拍建筑时，保持相机垂直可避免透视变形</div></li>
+                            <li><span class="bullet">✓</span><div>人像仰拍适合表现力量和自信，但不适合所有题材</div></li>
+                        </ul>
+                    </div>
+                `
+            },
+            'bird-eye': {
+                title: '鸟瞰角度 (Bird\'s Eye View)',
+                subtitle: '垂直向下的上帝视角',
+                content: `
+                    <div class="content-section">
+                        <h3>📖 什么是鸟瞰角度</h3>
+                        <p>鸟瞰角度是指从正上方垂直向下拍摄，如同鸟儿俯视地面。这种独特的视角能展现平时难以看到的图案和结构。</p>
+                    </div>
+                    <div class="content-section">
+                        <h3>✅ 适用场景</h3>
+                        <ul>
+                            <li><span class="bullet">1</span><div><strong>航拍摄影</strong> - 俯瞰城市、山川、海岸</div></li>
+                            <li><span class="bullet">2</span><div><strong>街头摄影</strong> - 捕捉街道图案和人流</div></li>
+                            <li><span class="bullet">3</span><div><strong>体育摄影</strong> - 展示比赛场地和队形</div></li>
+                            <li><span class="bullet">4</span><div><strong>抽象摄影</strong> - 发现日常中的几何美</div></li>
+                        </ul>
+                    </div>
+                    <div class="content-section">
+                        <h3>🎯 拍摄技巧</h3>
+                        <ul>
+                            <li><span class="bullet">1</span><div>使用无人机或站在高处拍摄</div></li>
+                            <li><span class="bullet">2</span><div>寻找有趣的图案、颜色和形状</div></li>
+                            <li><span class="bullet">3</span><div>注意光线方向，侧光能增强纹理</div></li>
+                            <li><span class="bullet">4</span><div>保持相机水平，确保画面稳定</div></li>
+                        </ul>
+                    </div>
+                    <div class="tips-box">
+                        <h4>💡 专业提示</h4>
+                        <ul>
+                            <li><span class="bullet">✓</span><div>航拍时注意遵守当地法规和安全规定</div></li>
+                            <li><span class="bullet">✓</span><div>寻找重复的图案和对比色，效果更佳</div></li>
+                        </ul>
+                    </div>
+                `
+            },
+            'dutch-angle': {
+                title: '荷兰角 (Dutch Angle)',
+                subtitle: '倾斜相机的创意角度',
+                content: `
+                    <div class="content-section">
+                        <h3>📖 什么是荷兰角</h3>
+                        <p>荷兰角是指故意将相机倾斜，使地平线不水平。这种角度能创造不安、紧张或动感的视觉效果，常用于电影和创意摄影。</p>
+                    </div>
+                    <div class="content-section">
+                        <h3>✅ 适用场景</h3>
+                        <ul>
+                            <li><span class="bullet">1</span><div><strong>电影感摄影</strong> - 营造戏剧性和紧张感</div></li>
+                            <li><span class="bullet">2</span><div><strong>运动摄影</strong> - 增强动感和速度感</div></li>
+                            <li><span class="bullet">3</span><div><strong>创意人像</strong> - 表达不安或叛逆情绪</div></li>
+                            <li><span class="bullet">4</span><div><strong>音乐摄影</strong> - 摇滚、电子音乐风格</div></li>
+                        </ul>
+                    </div>
+                    <div class="content-section">
+                        <h3>🎯 拍摄技巧</h3>
+                        <ul>
+                            <li><span class="bullet">1</span><div>倾斜角度一般在15-45度之间</div></li>
+                            <li><span class="bullet">2</span><div>配合广角镜头效果更明显</div></li>
+                            <li><span class="bullet">3</span><div>注意画面平衡，不要过度倾斜</div></li>
+                            <li><span class="bullet">4</span><div>后期可调整倾斜角度</div></li>
+                        </ul>
+                    </div>
+                    <div class="tips-box">
+                        <h4>💡 专业提示</h4>
+                        <ul>
+                            <li><span class="bullet">✓</span><div>荷兰角是特殊效果，不宜过度使用</div></li>
+                            <li><span class="bullet">✓</span><div>配合高对比度和戏剧性光线效果更佳</div></li>
+                        </ul>
+                    </div>
+                `
+            },
+            'side-angle': {
+                title: '侧面角度 (Side View)',
+                subtitle: '展现轮廓和线条',
+                content: `
+                    <div class="content-section">
+                        <h3>📖 什么是侧面角度</h3>
+                        <p>侧面角度是指从主体的侧面进行拍摄，能够清晰地展现主体的轮廓、线条和侧面特征。</p>
+                    </div>
+                    <div class="content-section">
+                        <h3>✅ 适用场景</h3>
+                        <ul>
+                            <li><span class="bullet">1</span><div><strong>人像摄影</strong> - 展现人物侧颜和轮廓</div></li>
+                            <li><span class="bullet">2</span><div><strong>产品摄影</strong> - 展示产品侧面细节</div></li>
+                            <li><span class="bullet">3</span><div><strong>汽车摄影</strong> - 展现车身线条</div></li>
+                            <li><span class="bullet">4</span><div><strong>运动摄影</strong> - 捕捉运动姿态</div></li>
+                        </ul>
+                    </div>
+                    <div class="content-section">
+                        <h3>🎯 拍摄技巧</h3>
+                        <ul>
+                            <li><span class="bullet">1</span><div>保持相机与主体侧面垂直</div></li>
+                            <li><span class="bullet">2</span><div>使用侧光增强轮廓感</div></li>
+                            <li><span class="bullet">3</span><div>注意背景简洁，突出轮廓</div></li>
+                            <li><span class="bullet">4</span><div>可配合剪影效果</div></li>
+                        </ul>
+                    </div>
+                    <div class="tips-box">
+                        <h4>💡 专业提示</h4>
+                        <ul>
+                            <li><span class="bullet">✓</span><div>人像侧面拍摄时，注意鼻尖不要超出脸颊轮廓线</div></li>
+                            <li><span class="bullet">✓</span><div>侧光或逆光能创造漂亮的轮廓光</div></li>
+                        </ul>
+                    </div>
+                `
+            },
+            // 光影布局
+            'front-light': {
+                title: '顺光 (Front Lighting)',
+                subtitle: '最基础的光线方向',
+                content: `
+                    <div class="content-section">
+                        <h3>📖 什么是顺光</h3>
+                        <p>顺光是指光线从相机方向照射向主体，主体正对相机的一面被均匀照亮。这是最基础、最容易掌握的光线方向。</p>
+                    </div>
+                    <div class="content-section">
+                        <h3>✅ 特点与适用场景</h3>
+                        <ul>
+                            <li><span class="bullet">1</span><div><strong>色彩还原好</strong> - 颜色鲜艳饱和</div></li>
+                            <li><span class="bullet">2</span><div><strong>曝光容易</strong> - 测光简单准确</div></li>
+                            <li><span class="bullet">3</span><div><strong>适合记录</strong> - 纪实、证件照、产品</div></li>
+                            <li><span class="bullet">4</span><div><strong>缺点</strong> - 缺乏立体感和质感</div></li>
+                        </ul>
+                    </div>
+                    <div class="content-section">
+                        <h3>🎯 使用技巧</h3>
+                        <ul>
+                            <li><span class="bullet">1</span><div>适合初学者练习基础曝光</div></li>
+                            <li><span class="bullet">2</span><div>拍摄时注意避免自己的影子</div></li>
+                            <li><span class="bullet">3</span><div>可配合反光板增加层次</div></li>
+                            <li><span class="bullet">4</span><div>适合阴天或柔光环境</div></li>
+                        </ul>
+                    </div>
+                    <div class="tips-box">
+                        <h4>💡 专业提示</h4>
+                        <ul>
+                            <li><span class="bullet">✓</span><div>顺光拍摄人像时，让人物稍微转头可增加立体感</div></li>
+                            <li><span class="bullet">✓</span><div>顺光适合展现色彩丰富的场景</div></li>
+                        </ul>
+                    </div>
+                `
+            },
+            'side-light': {
+                title: '侧光 (Side Lighting)',
+                subtitle: '展现质感和立体感',
+                content: `
+                    <div class="content-section">
+                        <h3>📖 什么是侧光</h3>
+                        <p>侧光是指光线从主体侧面照射，在主体上形成明显的明暗分界。这是最能展现质感和立体感的光线方向。</p>
+                    </div>
+                    <div class="content-section">
+                        <h3>✅ 特点与适用场景</h3>
+                        <ul>
+                            <li><span class="bullet">1</span><div><strong>质感强</strong> - 突出表面纹理和细节</div></li>
+                            <li><span class="bullet">2</span><div><strong>立体感</strong> - 明暗对比产生体积感</div></li>
+                            <li><span class="bullet">3</span><div><strong>艺术感</strong> - 适合黑白摄影和艺术人像</div></li>
+                            <li><span class="bullet">4</span><div><strong>适合</strong> - 建筑、静物、男性人像</div></li>
+                        </ul>
+                    </div>
+                    <div class="content-section">
+                        <h3>🎯 使用技巧</h3>
+                        <ul>
+                            <li><span class="bullet">1</span><div>控制光比，避免阴影过深</div></li>
+                            <li><span class="bullet">2</span><div>使用反光板补光减少反差</div></li>
+                            <li><span class="bullet">3</span><div>45度侧光是最常用的角度</div></li>
+                            <li><span class="bullet">4</span><div>注意阴影的位置和形状</div></li>
+                        </ul>
+                    </div>
+                    <div class="tips-box">
+                        <h4>💡 专业提示</h4>
+                        <ul>
+                            <li><span class="bullet">✓</span><div>侧光拍摄人像时，注意阴影侧眼睛是否有神</div></li>
+                            <li><span class="bullet">✓</span><div>黄金时段的侧光最柔和美丽</div></li>
+                        </ul>
+                    </div>
+                `
+            },
+            'back-light': {
+                title: '逆光 (Back Lighting)',
+                subtitle: '创造梦幻氛围和剪影',
+                content: `
+                    <div class="content-section">
+                        <h3>📖 什么是逆光</h3>
+                        <p>逆光是指光线从主体背后照射向相机，主体处于阴影中。逆光能创造轮廓光、剪影效果和梦幻氛围。</p>
+                    </div>
+                    <div class="content-section">
+                        <h3>✅ 特点与适用场景</h3>
+                        <ul>
+                            <li><span class="bullet">1</span><div><strong>轮廓光</strong> - 勾勒主体边缘轮廓</div></li>
+                            <li><span class="bullet">2</span><div><strong>剪影效果</strong> - 主体纯黑，背景明亮</div></li>
+                            <li><span class="bullet">3</span><div><strong>梦幻感</strong> - 光晕和眩光营造氛围</div></li>
+                            <li><span class="bullet">4</span><div><strong>适合</strong> - 日落、人像、植物、头发</div></li>
+                        </ul>
+                    </div>
+                    <div class="content-section">
+                        <h3>🎯 使用技巧</h3>
+                        <ul>
+                            <li><span class="bullet">1</span><div>对高光区域测光，让主体欠曝</div></li>
+                            <li><span class="bullet">2</span><div>使用遮光罩避免眩光</div></li>
+                            <li><span class="bullet">3</span><div>可使用反光板或闪光灯补光</div></li>
+                            <li><span class="bullet">4</span><div>尝试部分遮挡光源创造星芒</div></li>
+                        </ul>
+                    </div>
+                    <div class="tips-box">
+                        <h4>💡 专业提示</h4>
+                        <ul>
+                            <li><span class="bullet">✓</span><div>逆光人像时，对脸部补光可保留细节</div></li>
+                            <li><span class="bullet">✓</span><div>日出日落是拍摄逆光的最佳时机</div></li>
+                        </ul>
+                    </div>
+                `
+            },
+            'rembrandt': {
+                title: '伦勃朗光 (Rembrandt Lighting)',
+                subtitle: '经典戏剧性人像布光',
+                content: `
+                    <div class="content-section">
+                        <h3>📖 什么是伦勃朗光</h3>
+                        <p>伦勃朗光是以荷兰画家伦勃朗命名的布光方式，特点是光源位于主体斜上方，在阴影侧脸颊形成三角形光斑。</p>
+                    </div>
+                    <div class="content-section">
+                        <h3>✅ 特点与适用场景</h3>
+                        <ul>
+                            <li><span class="bullet">1</span><div><strong>三角形光斑</strong> - 标志性特征</div></li>
+                            <li><span class="bullet">2</span><div><strong>戏剧性强</strong> - 明暗对比强烈</div></li>
+                            <li><span class="bullet">3</span><div><strong>立体感好</strong> - 突出面部结构</div></li>
+                            <li><span class="bullet">4</span><div><strong>适合</strong> - 肖像、艺术人像、男性</div></li>
+                        </ul>
+                    </div>
+                    <div class="content-section">
+                        <h3>🎯 布光方法</h3>
+                        <ul>
+                            <li><span class="bullet">1</span><div>主光位于主体侧上方45度</div></li>
+                            <li><span class="bullet">2</span><div>高度略高于主体头部</div></li>
+                            <li><span class="bullet">3</span><div>调整角度直到出现三角形光斑</div></li>
+                            <li><span class="bullet">4</span><div>可加反光板补充阴影细节</div></li>
+                        </ul>
+                    </div>
+                    <div class="tips-box">
+                        <h4>💡 专业提示</h4>
+                        <ul>
+                            <li><span class="bullet">✓</span><div>三角形光斑应小于眼睛，不与鼻影相连</div></li>
+                            <li><span class="bullet">✓</span><div>适合表现成熟、深沉、有故事的人物</div></li>
+                        </ul>
+                    </div>
+                `
+            },
+            'butterfly': {
+                title: '蝴蝶光 (Butterfly Lighting)',
+                subtitle: '美妆时尚经典布光',
+                content: `
+                    <div class="content-section">
+                        <h3>📖 什么是蝴蝶光</h3>
+                        <p>蝴蝶光又称派拉蒙光，主光位于主体正前方上方，在鼻下形成蝴蝶形状的阴影。是好莱坞经典的美人光。</p>
+                    </div>
+                    <div class="content-section">
+                        <h3>✅ 特点与适用场景</h3>
+                        <ul>
+                            <li><span class="bullet">1</span><div><strong>蝴蝶阴影</strong> - 鼻下的标志性阴影</div></li>
+                            <li><span class="bullet">2</span><div><strong>显瘦效果</strong> - 强调颧骨和下巴线条</div></li>
+                            <li><span class="bullet">3</span><div><strong>皮肤质感</strong> - 均匀照明，适合美妆</div></li>
+                            <li><span class="bullet">4</span><div><strong>适合</strong> - 女性人像、美妆、时尚</div></li>
+                        </ul>
+                    </div>
+                    <div class="content-section">
+                        <h3>🎯 布光方法</h3>
+                        <ul>
+                            <li><span class="bullet">1</span><div>主光位于主体正前方上方</div></li>
+                            <li><span class="bullet">2</span><div>高度约在主体头部上方30-45度</div></li>
+                            <li><span class="bullet">3</span><div>调整高度控制阴影长度</div></li>
+                            <li><span class="bullet">4</span><div>可从下方加反光板补光</div></li>
+                        </ul>
+                    </div>
+                    <div class="tips-box">
+                        <h4>💡 专业提示</h4>
+                        <ul>
+                            <li><span class="bullet">✓</span><div>蝴蝶光不适合鼻子较塌或脸型较宽的人</div></li>
+                            <li><span class="bullet">✓</span><div>配合柔光箱效果更柔和</div></li>
+                        </ul>
+                    </div>
+                `
+            },
+            'split': {
+                title: '分割光 (Split Lighting)',
+                subtitle: '戏剧性最强的布光',
+                content: `
+                    <div class="content-section">
+                        <h3>📖 什么是分割光</h3>
+                        <p>分割光是指光源从主体正侧面(90度)照射，将脸部分成明暗两半，戏剧效果最强。</p>
+                    </div>
+                    <div class="content-section">
+                        <h3>✅ 特点与适用场景</h3>
+                        <ul>
+                            <li><span class="bullet">1</span><div><strong>明暗分明</strong> - 一半亮一半暗</div></li>
+                            <li><span class="bullet">2</span><div><strong>戏剧性强</strong> - 神秘、深沉、个性</div></li>
+                            <li><span class="bullet">3</span><div><strong>显瘦效果</strong> - 窄光效果使脸显瘦</div></li>
+                            <li><span class="bullet">4</span><div><strong>适合</strong> - 艺术人像、男性、音乐人</div></li>
+                        </ul>
+                    </div>
+                    <div class="content-section">
+                        <h3>🎯 布光方法</h3>
+                        <ul>
+                            <li><span class="bullet">1</span><div>光源位于主体正侧面90度</div></li>
+                            <li><span class="bullet">2</span><div>高度与主体面部持平</div></li>
+                            <li><span class="bullet">3</span><div>确保明暗分界线在面部中央</div></li>
+                            <li><span class="bullet">4</span><div>可稍微调整角度增加变化</div></li>
+                        </ul>
+                    </div>
+                    <div class="tips-box">
+                        <h4>💡 专业提示</h4>
+                        <ul>
+                            <li><span class="bullet">✓</span><div>分割光适合表现神秘、深沉、有个性的人物</div></li>
+                            <li><span class="bullet">✓</span><div>配合深色背景效果更佳</div></li>
+                        </ul>
+                    </div>
+                `
+            },
+            // 景深控制
+            'shallow-dof': {
+                title: '浅景深 (Shallow DOF)',
+                subtitle: '主体清晰背景虚化',
+                content: `
+                    <div class="content-section">
+                        <h3>📖 什么是浅景深</h3>
+                        <p>浅景深是指画面中只有很小范围的距离是清晰的，主体前后都呈现模糊虚化效果。这是人像摄影的常用技巧。</p>
+                    </div>
+                    <div class="content-section">
+                        <h3>✅ 如何获得浅景深</h3>
+                        <ul>
+                            <li><span class="bullet">1</span><div><strong>大光圈</strong> - 使用f/1.4-f/2.8等大光圈</div></li>
+                            <li><span class="bullet">2</span><div><strong>长焦距</strong> - 使用85mm以上焦距</div></li>
+                            <li><span class="bullet">3</span><div><strong>近距离</strong> - 靠近主体拍摄</div></li>
+                            <li><span class="bullet">4</span><div><strong>远背景</strong> - 让主体远离背景</div></li>
+                        </ul>
+                    </div>
+                    <div class="content-section">
+                        <h3>🎯 适用场景</h3>
+                        <ul>
+                            <li><span class="bullet">1</span><div>人像摄影 - 突出人物，虚化杂乱背景</div></li>
+                            <li><span class="bullet">2</span><div>特写摄影 - 突出细节</div></li>
+                            <li><span class="bullet">3</span><div>产品摄影 - 突出产品</div></li>
+                            <li><span class="bullet">4</span><div>微距摄影 - 自然获得浅景深</div></li>
+                        </ul>
+                    </div>
+                    <div class="tips-box">
+                        <h4>💡 专业提示</h4>
+                        <ul>
+                            <li><span class="bullet">✓</span><div>人像常用85mm f/1.8或50mm f/1.4</div></li>
+                            <li><span class="bullet">✓</span><div>注意对焦准确，浅景深容错率低</div></li>
+                        </ul>
+                    </div>
+                `
+            },
+            'deep-dof': {
+                title: '深景深 (Deep DOF)',
+                subtitle: '前后景都清晰',
+                content: `
+                    <div class="content-section">
+                        <h3>📖 什么是深景深</h3>
+                        <p>深景深是指画面中从近到远都保持清晰，适合需要展现环境细节和整体场景的摄影。</p>
+                    </div>
+                    <div class="content-section">
+                        <h3>✅ 如何获得深景深</h3>
+                        <ul>
+                            <li><span class="bullet">1</span><div><strong>小光圈</strong> - 使用f/8-f/16等小光圈</div></li>
+                            <li><span class="bullet">2</span><div><strong>广角镜头</strong> - 使用35mm以下焦距</div></li>
+                            <li><span class="bullet">3</span><div><strong>远距离对焦</strong> - 对焦在较远位置</div></li>
+                            <li><span class="bullet">4</span><div><strong>超焦距</strong> - 使用超焦距技术</div></li>
+                        </ul>
+                    </div>
+                    <div class="content-section">
+                        <h3>🎯 适用场景</h3>
+                        <ul>
+                            <li><span class="bullet">1</span><div>风景摄影 - 前后景都清晰</div></li>
+                            <li><span class="bullet">2</span><div>建筑摄影 - 展现整体结构</div></li>
+                            <li><span class="bullet">3</span><div>纪实摄影 - 记录环境细节</div></li>
+                            <li><span class="bullet">4</span><div>街拍 - 抓拍不需要精确对焦</div></li>
+                        </ul>
+                    </div>
+                    <div class="tips-box">
+                        <h4>💡 专业提示</h4>
+                        <ul>
+                            <li><span class="bullet">✓</span><div>风景摄影常用f/8-f/11，避免衍射影响画质</div></li>
+                            <li><span class="bullet">✓</span><div>使用三脚架，小光圈需要较长曝光时间</div></li>
+                        </ul>
+                    </div>
+                `
+            },
+            'aperture': {
+                title: '光圈与景深',
+                subtitle: '控制景深的核心参数',
+                content: `
+                    <div class="content-section">
+                        <h3>📖 光圈如何影响景深</h3>
+                        <p>光圈是控制景深最重要的参数。光圈越大(f数值越小)，景深越浅；光圈越小(f数值越大)，景深越深。</p>
+                    </div>
+                    <div class="content-section">
+                        <h3>📊 光圈与景深对照</h3>
+                        <ul>
+                            <li><span class="bullet">f/1.4</span><div>极浅景深，适合人像特写</div></li>
+                            <li><span class="bullet">f/2.8</span><div>浅景深，人像常用</div></li>
+                            <li><span class="bullet">f/5.6</span><div>中等景深，通用光圈</div></li>
+                            <li><span class="bullet">f/8</span><div>较深景深，风景常用</div></li>
+                            <li><span class="bullet">f/16</span><div>深景深，最大清晰范围</div></li>
+                        </ul>
+                    </div>
+                    <div class="content-section">
+                        <h3>🎯 实用建议</h3>
+                        <ul>
+                            <li><span class="bullet">1</span><div>人像：f/1.4-f/2.8</div></li>
+                            <li><span class="bullet">2</span><div>风景：f/8-f/11</div></li>
+                            <li><span class="bullet">3</span><div>街拍：f/5.6-f/8</div></li>
+                            <li><span class="bullet">4</span><div>产品：f/8-f/16(可能需要景深合成)</div></li>
+                        </ul>
+                    </div>
+                    <div class="tips-box">
+                        <h4>💡 专业提示</h4>
+                        <ul>
+                            <li><span class="bullet">✓</span><div>镜头最佳光圈通常是最大光圈收2-3档</div></li>
+                            <li><span class="bullet">✓</span><div>避免使用最小光圈(如f/22)，会产生衍射</div></li>
+                        </ul>
+                    </div>
+                `
+            },
+            'focal-length': {
+                title: '焦距与景深',
+                subtitle: '镜头焦距对景深的影响',
+                content: `
+                    <div class="content-section">
+                        <h3>📖 焦距如何影响景深</h3>
+                        <p>在相同光圈和拍摄距离下，焦距越长，景深越浅；焦距越短，景深越深。这是为什么长焦镜头容易获得虚化背景。</p>
+                    </div>
+                    <div class="content-section">
+                        <h3>📊 焦距与景深对照</h3>
+                        <ul>
+                            <li><span class="bullet">24mm</span><div>广角，景深深，适合风景</div></li>
+                            <li><span class="bullet">50mm</span><div>标准，景深适中，通用</div></li>
+                            <li><span class="bullet">85mm</span><div>中长焦，景深浅，人像首选</div></li>
+                            <li><span class="bullet">135mm</span><div>长焦，景深很浅，压缩感强</div></li>
+                            <li><span class="bullet">200mm+</span><div>超长焦，极浅景深</div></li>
+                        </ul>
+                    </div>
+                    <div class="content-section">
+                        <h3>🎯 实用建议</h3>
+                        <ul>
+                            <li><span class="bullet">1</span><div>人像：85mm-135mm最佳</div></li>
+                            <li><span class="bullet">2</span><div>风景：16mm-35mm广角</div></li>
+                            <li><span class="bullet">3</span><div>街拍：35mm-50mm</div></li>
+                            <li><span class="bullet">4</span><div>虚化背景：使用长焦+大光圈</div></li>
+                        </ul>
+                    </div>
+                    <div class="tips-box">
+                        <h4>💡 专业提示</h4>
+                        <ul>
+                            <li><span class="bullet">✓</span><div>长焦镜头还能压缩空间，使背景看起来更近</div></li>
+                            <li><span class="bullet">✓</span><div>APS-C画幅相机等效焦距需乘1.5倍</div></li>
+                        </ul>
+                    </div>
+                `
+            },
+            'focus-distance': {
+                title: '对焦距离与景深',
+                subtitle: '拍摄距离对景深的影响',
+                content: `
+                    <div class="content-section">
+                        <h3>📖 对焦距离如何影响景深</h3>
+                        <p>对焦距离越近，景深越浅；对焦距离越远，景深越深。这就是为什么微距摄影景深极浅，而风景摄影景深很深。</p>
+                    </div>
+                    <div class="content-section">
+                        <h3>📊 距离与景深关系</h3>
+                        <ul>
+                            <li><span class="bullet">微距</span><div>极近距离，景深可能只有几毫米</div></li>
+                            <li><span class="bullet">近距</span><div>1-2米，景深较浅</div></li>
+                            <li><span class="bullet">中距</span><div>3-5米，景深适中</div></li>
+                            <li><span class="bullet">远距</span><div>10米以上，景深较深</div></li>
+                            <li><span class="bullet">无穷远</span><div>对焦无穷远，景深最深</div></li>
+                        </ul>
+                    </div>
+                    <div class="content-section">
+                        <h3>🎯 实用建议</h3>
+                        <ul>
+                            <li><span class="bullet">1</span><div>想要浅景深：靠近主体拍摄</div></li>
+                            <li><span class="bullet">2</span><div>想要深景深：远离主体拍摄</div></li>
+                            <li><span class="bullet">3</span><div>微距摄影：需要小光圈或景深合成</div></li>
+                            <li><span class="bullet">4</span><div>让主体远离背景可增强虚化</div></li>
+                        </ul>
+                    </div>
+                    <div class="tips-box">
+                        <h4>💡 专业提示</h4>
+                        <ul>
+                            <li><span class="bullet">✓</span><div>微距摄影时，f/16的景深可能也只有几毫米</div></li>
+                            <li><span class="bullet">✓</span><div>人像拍摄时，让模特远离杂乱背景</div></li>
+                        </ul>
+                    </div>
+                `
+            },
+            'hyperfocal': {
+                title: '超焦距 (Hyperfocal Distance)',
+                subtitle: '获得最大景深的技术',
+                content: `
+                    <div class="content-section">
+                        <h3>📖 什么是超焦距</h3>
+                        <p>超焦距是指对焦在某个特定距离时，从该距离的一半到无穷远都保持清晰。这是风景摄影获得最大景深的关键技术。</p>
+                    </div>
+                    <div class="content-section">
+                        <h3>🎯 如何使用超焦距</h3>
+                        <ul>
+                            <li><span class="bullet">1</span><div>确定当前焦距和光圈</div></li>
+                            <li><span class="bullet">2</span><div>查表或计算超焦距距离</div></li>
+                            <li><span class="bullet">3</span><div>对焦在超焦距位置</div></li>
+                            <li><span class="bullet">4</span><div>景深范围：超焦距/2 到 无穷远</div></li>
+                        </ul>
+                    </div>
+                    <div class="content-section">
+                        <h3>📊 常用超焦距参考(全画幅)</h3>
+                        <ul>
+                            <li><span class="bullet">24mm f/8</span><div>超焦距约2.4米，景深1.2米-∞</div></li>
+                            <li><span class="bullet">24mm f/11</span><div>超焦距约1.7米，景深0.85米-∞</div></li>
+                            <li><span class="bullet">35mm f/8</span><div>超焦距约5米，景深2.5米-∞</div></li>
+                            <li><span class="bullet">35mm f/11</span><div>超焦距约3.6米，景深1.8米-∞</div></li>
+                        </ul>
+                    </div>
+                    <div class="tips-box">
+                        <h4>💡 专业提示</h4>
+                        <ul>
+                            <li><span class="bullet">✓</span><div>可下载超焦距计算APP辅助</div></li>
+                            <li><span class="bullet">✓</span><div>实际使用时，对焦距离略大于超焦距更保险</div></li>
+                        </ul>
+                    </div>
+                `
+            },
+            // 构图法则
+            'rule-of-thirds': {
+                title: '三分法 (Rule of Thirds)',
+                subtitle: '最基础实用的构图法则',
+                content: `
+                    <div class="content-section">
+                        <h3>📖 什么是三分法</h3>
+                        <p>将画面用两条水平线和两条垂直线分成九等份，形成四个交叉点。将主体放在这些交叉点或线上，画面会更加平衡和有趣。</p>
+                    </div>
+                    <div class="content-section">
+                        <h3>🎯 应用技巧</h3>
+                        <ul>
+                            <li><span class="bullet">1</span><div>人像：眼睛放在上方交叉点</div></li>
+                            <li><span class="bullet">2</span><div>风景：地平线放在上1/3或下1/3线</div></li>
+                            <li><span class="bullet">3</span><div>运动：在运动方向留出空间</div></li>
+                            <li><span class="bullet">4</span><div>人像朝向：在视线方向留出空间</div></li>
+                        </ul>
+                    </div>
+                    <div class="content-section">
+                        <h3>✅ 优点</h3>
+                        <ul>
+                            <li><span class="bullet">1</span><div>简单易学，适合初学者</div></li>
+                            <li><span class="bullet">2</span><div>避免主体居中的呆板</div></li>
+                            <li><span class="bullet">3</span><div>创造视觉平衡和张力</div></li>
+                            <li><span class="bullet">4</span><div>适用于大多数题材</div></li>
+                        </ul>
+                    </div>
+                    <div class="tips-box">
+                        <h4>💡 专业提示</h4>
+                        <ul>
+                            <li><span class="bullet">✓</span><div>大多数相机都有三分法网格辅助线</div></li>
+                            <li><span class="bullet">✓</span><div>三分法是基础，但不是绝对规则，可灵活变通</div></li>
+                        </ul>
+                    </div>
+                `
+            },
+            'golden-ratio': {
+                title: '黄金分割 (Golden Ratio)',
+                subtitle: '神圣比例的构图美学',
+                content: `
+                    <div class="content-section">
+                        <h3>📖 什么是黄金分割</h3>
+                        <p>黄金分割比例约为1:1.618，被认为是最和谐美观的比例。在摄影中，将主体放在黄金分割点上，画面会更加和谐。</p>
+                    </div>
+                    <div class="content-section">
+                        <h3>🎯 应用方式</h3>
+                        <ul>
+                            <li><span class="bullet">1</span><div><strong>黄金分割点</strong> - 比三分法更靠近中心</div></li>
+                            <li><span class="bullet">2</span><div><strong>黄金螺旋</strong> - 从一角开始螺旋引导视线</div></li>
+                            <li><span class="bullet">3</span><div><strong>黄金三角</strong> - 对角线构图变体</div></li>
+                            <li><span class="bullet">4</span><div><strong>Phi网格</strong> - 类似三分法但比例不同</div></li>
+                        </ul>
+                    </div>
+                    <div class="content-section">
+                        <h3>✅ 与三分法的区别</h3>
+                        <ul>
+                            <li><span class="bullet">1</span><div>黄金分割更精确、更和谐</div></li>
+                            <li><span class="bullet">2</span><div>三分法更简单、更易操作</div></li>
+                            <li><span class="bullet">3</span><div>两者效果相近，可灵活选择</div></li>
+                            <li><span class="bullet">4</span><div>黄金分割适合追求完美比例</div></li>
+                        </ul>
+                    </div>
+                    <div class="tips-box">
+                        <h4>💡 专业提示</h4>
+                        <ul>
+                            <li><span class="bullet">✓</span><div>部分相机可显示黄金螺旋叠加</div></li>
+                            <li><span class="bullet">✓</span><div>后期裁剪时可参考黄金比例</div></li>
+                        </ul>
+                    </div>
+                `
+            },
+            'leading-lines': {
+                title: '引导线 (Leading Lines)',
+                subtitle: '引导视线的线条构图',
+                content: `
+                    <div class="content-section">
+                        <h3>📖 什么是引导线</h3>
+                        <p>引导线是画面中从边缘指向主体的线条，能够引导观众视线自然地移动到主体上，增强画面的纵深感和视觉流动。</p>
+                    </div>
+                    <div class="content-section">
+                        <h3>🎯 常见引导线元素</h3>
+                        <ul>
+                            <li><span class="bullet">1</span><div>道路、铁路、河流</div></li>
+                            <li><span class="bullet">2</span><div>栏杆、围墙、建筑边缘</div></li>
+                            <li><span class="bullet">3</span><div>树枝、山脊线</div></li>
+                            <li><span class="bullet">4</span><div>光影、阴影边界</div></li>
+                        </ul>
+                    </div>
+                    <div class="content-section">
+                        <h3>✅ 使用技巧</h3>
+                        <ul>
+                            <li><span class="bullet">1</span><div>线条应从画面边缘开始</div></li>
+                            <li><span class="bullet">2</span><div>线条终点指向主体</div></li>
+                            <li><span class="bullet">3</span><div>可用多条线条汇聚</div></li>
+                            <li><span class="bullet">4</span><div>S形曲线更有韵律感</div></li>
+                        </ul>
+                    </div>
+                    <div class="tips-box">
+                        <h4>💡 专业提示</h4>
+                        <ul>
+                            <li><span class="bullet">✓</span><div>广角镜头能增强引导线的透视效果</div></li>
+                            <li><span class="bullet">✓</span><div>低角度拍摄能让道路等线条更明显</div></li>
+                        </ul>
+                    </div>
+                `
+            },
+            'symmetry': {
+                title: '对称构图 (Symmetry)',
+                subtitle: '平衡庄重的视觉效果',
+                content: `
+                    <div class="content-section">
+                        <h3>📖 什么是对称构图</h3>
+                        <p>对称构图是指画面左右或上下呈现镜像对称，创造平衡、稳定、庄重的视觉效果。常见于建筑、倒影等题材。</p>
+                    </div>
+                    <div class="content-section">
+                        <h3>🎯 对称类型</h3>
+                        <ul>
+                            <li><span class="bullet">1</span><div><strong>左右对称</strong> - 建筑正面、人脸</div></li>
+                            <li><span class="bullet">2</span><div><strong>上下对称</strong> - 倒影、镜面反射</div></li>
+                            <li><span class="bullet">3</span><div><strong>径向对称</strong> - 花朵、螺旋楼梯</div></li>
+                            <li><span class="bullet">4</span><div><strong>近似对称</strong> - 有变化但不破坏平衡</div></li>
+                        </ul>
+                    </div>
+                    <div class="content-section">
+                        <h3>✅ 拍摄技巧</h3>
+                        <ul>
+                            <li><span class="bullet">1</span><div>保持相机水平，使用水平仪</div></li>
+                            <li><span class="bullet">2</span><div>站在正中心位置拍摄</div></li>
+                            <li><span class="bullet">3</span><div>使用中心对焦点确保对称轴居中</div></li>
+                            <li><span class="bullet">4</span><div>后期可校正不对称</div></li>
+                        </ul>
+                    </div>
+                    <div class="tips-box">
+                        <h4>💡 专业提示</h4>
+                        <ul>
+                            <li><span class="bullet">✓</span><div>完美对称可能显得呆板，可加入小变化</div></li>
+                            <li><span class="bullet">✓</span><div>水面倒影是练习对称构图的好题材</div></li>
+                        </ul>
+                    </div>
+                `
+            },
+            'framing': {
+                title: '框架构图 (Framing)',
+                subtitle: '用前景框住主体',
+                content: `
+                    <div class="content-section">
+                        <h3>📖 什么是框架构图</h3>
+                        <p>框架构图是利用前景元素(如门窗、树枝、拱门等)形成框架，将主体框在其中，增加画面层次感和深度。</p>
+                    </div>
+                    <div class="content-section">
+                        <h3>🎯 常见框架元素</h3>
+                        <ul>
+                            <li><span class="bullet">1</span><div>门窗、拱门、隧道</div></li>
+                            <li><span class="bullet">2</span><div>树枝、树叶、花朵</div></li>
+                            <li><span class="bullet">3</span><div>人物剪影</div></li>
+                            <li><span class="bullet">4</span><div>光影形成的框架</div></li>
+                        </ul>
+                    </div>
+                    <div class="content-section">
+                        <h3>✅ 使用技巧</h3>
+                        <ul>
+                            <li><span class="bullet">1</span><div>框架应简洁，不抢主体风头</div></li>
+                            <li><span class="bullet">2</span><div>框架可以是虚化的</div></li>
+                            <li><span class="bullet">3</span><div>框架形状应与主体协调</div></li>
+                            <li><span class="bullet">4</span><div>可利用明暗对比突出框架内主体</div></li>
+                        </ul>
+                    </div>
+                    <div class="tips-box">
+                        <h4>💡 专业提示</h4>
+                        <ul>
+                            <li><span class="bullet">✓</span><div>框架构图能增加画面的故事性和代入感</div></li>
+                            <li><span class="bullet">✓</span><div>框架可以是完整的，也可以是局部的</div></li>
+                        </ul>
+                    </div>
+                `
+            },
+            'negative-space': {
+                title: '留白 (Negative Space)',
+                subtitle: '简约意境的构图艺术',
+                content: `
+                    <div class="content-section">
+                        <h3>📖 什么是留白</h3>
+                        <p>留白是指在画面中留出大面积的空白区域(天空、水面、墙壁等)，让主体有呼吸空间，营造简约、意境和想象空间。</p>
+                    </div>
+                    <div class="content-section">
+                        <h3>🎯 留白的作用</h3>
+                        <ul>
+                            <li><span class="bullet">1</span><div>突出主体，减少干扰</div></li>
+                            <li><span class="bullet">2</span><div>营造意境和氛围</div></li>
+                            <li><span class="bullet">3</span><div>给观众想象空间</div></li>
+                            <li><span class="bullet">4</span><div>表达孤独、宁静等情绪</div></li>
+                        </ul>
+                    </div>
+                    <div class="content-section">
+                        <h3>✅ 使用技巧</h3>
+                        <ul>
+                            <li><span class="bullet">1</span><div>主体应小而精，放在画面边缘</div></li>
+                            <li><span class="bullet">2</span><div>留白区域应干净简洁</div></li>
+                            <li><span class="bullet">3</span><div>注意主体朝向，在朝向方向留白</div></li>
+                            <li><span class="bullet">4</span><div>可配合极简主义风格</div></li>
+                        </ul>
+                    </div>
+                    <div class="tips-box">
+                        <h4>💡 专业提示</h4>
+                        <ul>
+                            <li><span class="bullet">✓</span><div>留白不是空洞，要有质感和细节</div></li>
+                            <li><span class="bullet">✓</span><div>天空、水面、雪地是天然的留白元素</div></li>
+                        </ul>
+                    </div>
+                `
+            },
+            // 色彩运用
+            'complementary': {
+                title: '互补色 (Complementary Colors)',
+                subtitle: '对比强烈的色彩组合',
+                content: `
+                    <div class="content-section">
+                        <h3>📖 什么是互补色</h3>
+                        <p>互补色是色轮上相对的两种颜色，如红与绿、蓝与橙、黄与紫。互补色组合对比强烈，视觉冲击力大。</p>
+                    </div>
+                    <div class="content-section">
+                        <h3>🎯 常见互补色组合</h3>
+                        <ul>
+                            <li><span class="bullet">红+绿</span><div>圣诞配色，自然中的花朵</div></li>
+                            <li><span class="bullet">蓝+橙</span><div>电影常用，日落与天空</div></li>
+                            <li><span class="bullet">黄+紫</span><div>薰衣草与阳光</div></li>
+                            <li><span class="bullet">青+红</span><div>冷暖对比，夜景霓虹</div></li>
+                        </ul>
+                    </div>
+                    <div class="content-section">
+                        <h3>✅ 使用技巧</h3>
+                        <ul>
+                            <li><span class="bullet">1</span><div>控制比例，避免50:50的均分</div></li>
+                            <li><span class="bullet">2</span><div>一种颜色为主，另一种点缀</div></li>
+                            <li><span class="bullet">3</span><div>降低饱和度可减少冲突感</div></li>
+                            <li><span class="bullet">4</span><div>适合表达活力、冲突、戏剧性</div></li>
+                        </ul>
+                    </div>
+                    <div class="tips-box">
+                        <h4>💡 专业提示</h4>
+                        <ul>
+                            <li><span class="bullet">✓</span><div>互补色在后期调色中经常使用</div></li>
+                            <li><span class="bullet">✓</span><div>蓝橙色调是电影感调色的经典</div></li>
+                        </ul>
+                    </div>
+                `
+            },
+            'analogous': {
+                title: '邻近色 (Analogous Colors)',
+                subtitle: '和谐统一的色彩组合',
+                content: `
+                    <div class="content-section">
+                        <h3>📖 什么是邻近色</h3>
+                        <p>邻近色是色轮上相邻的2-4种颜色，如红-橙-黄、蓝-青-绿。邻近色组合和谐统一，给人舒适自然的感觉。</p>
+                    </div>
+                    <div class="content-section">
+                        <h3>🎯 常见邻近色组合</h3>
+                        <ul>
+                            <li><span class="bullet">红-橙-黄</span><div>暖色调，日落、秋天</div></li>
+                            <li><span class="bullet">蓝-青-绿</span><div>冷色调，海洋、森林</div></li>
+                            <li><span class="bullet">黄-绿-青</span><div>清新自然，春天</div></li>
+                            <li><span class="bullet">紫-红-橙</span><div>浪漫梦幻，晚霞</div></li>
+                        </ul>
+                    </div>
+                    <div class="content-section">
+                        <h3>✅ 使用技巧</h3>
+                        <ul>
+                            <li><span class="bullet">1</span><div>选择一个主色，其他为辅</div></li>
+                            <li><span class="bullet">2</span><div>变化明度和饱和度增加层次</div></li>
+                            <li><span class="bullet">3</span><div>适合表达和谐、宁静、自然</div></li>
+                            <li><span class="bullet">4</span><div>风景摄影中常见</div></li>
+                        </ul>
+                    </div>
+                    <div class="tips-box">
+                        <h4>💡 专业提示</h4>
+                        <ul>
+                            <li><span class="bullet">✓</span><div>邻近色是最不容易出错的配色</div></li>
+                            <li><span class="bullet">✓</span><div>可通过白平衡偏移统一色调</div></li>
+                        </ul>
+                    </div>
+                `
+            },
+            'triadic': {
+                title: '三色组合 (Triadic Colors)',
+                subtitle: '平衡丰富的色彩组合',
+                content: `
+                    <div class="content-section">
+                        <h3>📖 什么是三色组合</h3>
+                        <p>三色组合是色轮上等距的三种颜色，如红-黄-蓝、橙-绿-紫。三色组合平衡而丰富，适合需要多样性的场景。</p>
+                    </div>
+                    <div class="content-section">
+                        <h3>🎯 常见三色组合</h3>
+                        <ul>
+                            <li><span class="bullet">红-黄-蓝</span><div>原色组合，活泼明快</div></li>
+                            <li><span class="bullet">橙-绿-紫</span><div>间色组合，柔和丰富</div></li>
+                            <li><span class="bullet">红橙-黄绿-蓝紫</span><div>复色组合，细腻变化</div></li>
+                        </ul>
+                    </div>
+                    <div class="content-section">
+                        <h3>✅ 使用技巧</h3>
+                        <ul>
+                            <li><span class="bullet">1</span><div>一种颜色为主，其他两种点缀</div></li>
+                            <li><span class="bullet">2</span><div>降低饱和度可减少杂乱感</div></li>
+                            <li><span class="bullet">3</span><div>适合儿童、节日、活力主题</div></li>
+                            <li><span class="bullet">4</span><div>注意控制色彩数量，避免过多</div></li>
+                        </ul>
+                    </div>
+                    <div class="tips-box">
+                        <h4>💡 专业提示</h4>
+                        <ul>
+                            <li><span class="bullet">✓</span><div>三色组合需要较强的色彩控制能力</div></li>
+                            <li><span class="bullet">✓</span><div>可通过后期HSL调整优化三色关系</div></li>
+                        </ul>
+                    </div>
+                `
+            },
+            'warm-cool': {
+                title: '冷暖对比 (Warm vs Cool)',
+                subtitle: '情感张力的色彩对比',
+                content: `
+                    <div class="content-section">
+                        <h3>📖 什么是冷暖对比</h3>
+                        <p>冷色调(蓝、青、紫)与暖色调(红、橙、黄)的对比，能创造强烈的情感张力和氛围感，是电影感调色的核心。</p>
+                    </div>
+                    <div class="content-section">
+                        <h3>🎯 冷暖色情感</h3>
+                        <ul>
+                            <li><span class="bullet">暖色</span><div>热情、温暖、活力、危险</div></li>
+                            <li><span class="bullet">冷色</span><div>冷静、忧郁、神秘、距离</div></li>
+                            <li><span class="bullet">对比</span><div>冲突、戏剧、张力、故事</div></li>
+                        </ul>
+                    </div>
+                    <div class="content-section">
+                        <h3>✅ 使用技巧</h3>
+                        <ul>
+                            <li><span class="bullet">1</span><div>日落时分天空(冷)与阳光(暖)对比</div></li>
+                            <li><span class="bullet">2</span><div>室内暖光与室外冷光对比</div></li>
+                            <li><span class="bullet">3</span><div>阴影偏冷，高光偏暖</div></li>
+                            <li><span class="bullet">4</span><div>后期分离色调实现冷暖对比</div></li>
+                        </ul>
+                    </div>
+                    <div class="tips-box">
+                        <h4>💡 专业提示</h4>
+                        <ul>
+                            <li><span class="bullet">✓</span><div>蓝橙色调是好莱坞电影的标准配色</div></li>
+                            <li><span class="bullet">✓</span><div>阴影加青蓝，高光加橙黄</div></li>
+                        </ul>
+                    </div>
+                `
+            },
+            'monochromatic': {
+                title: '单色调 (Monochromatic)',
+                subtitle: '简洁统一的色彩表达',
+                content: `
+                    <div class="content-section">
+                        <h3>📖 什么是单色调</h3>
+                        <p>单色调是指使用同一颜色的不同明度和饱和度变化，画面色彩统一，简洁而有层次。</p>
+                    </div>
+                    <div class="content-section">
+                        <h3>🎯 单色调效果</h3>
+                        <ul>
+                            <li><span class="bullet">蓝色调</span><div>冷静、忧郁、科技感</div></li>
+                            <li><span class="bullet">红色调</span><div>热情、危险、力量</div></li>
+                            <li><span class="bullet">绿色调</span><div>自然、生机、平和</div></li>
+                            <li><span class="bullet">黑白</span><div>经典、永恒、艺术</div></li>
+                        </ul>
+                    </div>
+                    <div class="content-section">
+                        <h3>✅ 使用技巧</h3>
+                        <ul>
+                            <li><span class="bullet">1</span><div>选择场景中已有的主色调</div></li>
+                            <li><span class="bullet">2</span><div>通过明暗变化创造层次</div></li>
+                            <li><span class="bullet">3</span><div>后期可统一色调</div></li>
+                            <li><span class="bullet">4</span><div>适合表达特定情绪和氛围</div></li>
+                        </ul>
+                    </div>
+                    <div class="tips-box">
+                        <h4>💡 专业提示</h4>
+                        <ul>
+                            <li><span class="bullet">✓</span><div>黑白摄影是最经典的单色调</div></li>
+                            <li><span class="bullet">✓</span><div>赛博朋克风格常用青色或紫色单色调</div></li>
+                        </ul>
+                    </div>
+                `
+            },
+            'color-emotion': {
+                title: '色彩情感 (Color Psychology)',
+                subtitle: '色彩的心理暗示',
+                content: `
+                    <div class="content-section">
+                        <h3>📖 色彩与情感</h3>
+                        <p>不同颜色能唤起不同的情感和心理反应，理解色彩情感有助于用色彩表达主题和情绪。</p>
+                    </div>
+                    <div class="content-section">
+                        <h3>🎯 色彩情感对照</h3>
+                        <ul>
+                            <li><span class="bullet">红色</span><div>热情、爱情、危险、力量</div></li>
+                            <li><span class="bullet">橙色</span><div>活力、温暖、创意、友好</div></li>
+                            <li><span class="bullet">黄色</span><div>快乐、希望、智慧、警示</div></li>
+                            <li><span class="bullet">绿色</span><div>自然、和平、健康、嫉妒</div></li>
+                            <li><span class="bullet">蓝色</span><div>冷静、信任、忧郁、科技</div></li>
+                            <li><span class="bullet">紫色</span><div>神秘、高贵、浪漫、创意</div></li>
+                        </ul>
+                    </div>
+                    <div class="content-section">
+                        <h3>✅ 应用技巧</h3>
+                        <ul>
+                            <li><span class="bullet">1</span><div>根据主题选择主色调</div></li>
+                            <li><span class="bullet">2</span><div>利用服装、道具控制色彩</div></li>
+                            <li><span class="bullet">3</span><div>后期调整色彩强化情绪</div></li>
+                            <li><span class="bullet">4</span><div>注意文化差异对色彩理解的影响</div></li>
+                        </ul>
+                    </div>
+                    <div class="tips-box">
+                        <h4>💡 专业提示</h4>
+                        <ul>
+                            <li><span class="bullet">✓</span><div>商业摄影中色彩选择要考虑品牌调性</div></li>
+                            <li><span class="bullet">✓</span><div>人像肤色在不同色彩环境下会受影响</div></li>
+                        </ul>
+                    </div>
+                `
+            }
+        };
+
+        // 导航切换
+        document.querySelectorAll('.nav-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                
+                const sectionId = tab.dataset.section;
+                document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+                document.getElementById('section-' + sectionId).classList.add('active');
+            });
+        });
+
+        // 卡片点击
+        document.querySelectorAll('.tutorial-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const tutorialId = card.dataset.tutorial;
+                openModal(tutorialId);
+            });
+        });
+
+        // 打开模态框
+        function openModal(tutorialId) {
+            const data = tutorialData[tutorialId];
+            if (!data) return;
+            
+            document.getElementById('modal-title').textContent = data.title;
+            document.getElementById('modal-subtitle').textContent = data.subtitle;
+            document.getElementById('modal-body').innerHTML = data.content;
+            document.getElementById('modal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // 关闭模态框
+        function closeModal() {
+            document.getElementById('modal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // 点击遮罩关闭
+        document.getElementById('modal').addEventListener('click', (e) => {
+            if (e.target.id === 'modal') {
+                closeModal();
+            }
+        });
+
+        // ESC关闭
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        // 光影演示
+        const lightPositions = {
+            front: { style: 'top: 20px; left: 50%; transform: translateX(-50%);', shadow: 'width: 80px; opacity: 0.3;', info: '<strong>顺光：</strong>光线从正面照射，阴影最小，画面明亮清晰。' },
+            side: { style: 'top: 50%; right: 20px; transform: translateY(-50%);', shadow: 'width: 60px; left: 30%; opacity: 0.5;', info: '<strong>侧光：</strong>光线从侧面照射，产生明显明暗对比，突出质感。' },
+            back: { style: 'bottom: 20px; left: 50%; transform: translateX(-50%);', shadow: 'width: 100px; opacity: 0.6;', info: '<strong>逆光：</strong>光线从背后照射，产生轮廓光和剪影效果。' },
+            top: { style: 'top: 20px; left: 50%; transform: translateX(-50%);', shadow: 'width: 60px; opacity: 0.4;', info: '<strong>顶光：</strong>光线从上方照射，产生蝴蝶形鼻影。' },
+            rembrandt: { style: 'top: 30px; left: 30%;', shadow: 'width: 70px; left: 40%; opacity: 0.5;', info: '<strong>伦勃朗光：</strong>斜上方照射，在阴影侧形成三角形光斑。' }
+        };
+
+        document.querySelectorAll('.demo-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.demo-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                const lightType = btn.dataset.light;
+                const light = document.getElementById('demo-light');
+                const shadow = document.getElementById('demo-shadow');
+                const info = document.getElementById('demo-info');
+                
+                const pos = lightPositions[lightType];
+                light.style.cssText = pos.style;
+                shadow.style.cssText = pos.shadow;
+                info.innerHTML = pos.info;
+            });
+        });
+    </script>
+</body>
+</html>
